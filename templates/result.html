@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Sentiment Result</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 50%, #0f0f1e 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 50px 40px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+h2 {
+    color: #fff;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2em;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.news, .emotion {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.1em;
+    line-height: 1.6;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.news {
+    color: rgba(100, 200, 255, 0.9);
+}
+
+.emotion {
+    color: rgba(100, 255, 150, 0.9);
+    font-weight: 700;
+    font-size: 1.3em;
+    text-align: center;
+}
+
+button {
+    width: 100%;
+    padding: 15px 30px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    font-size: 1em;
+    font-weight: 600;
+    background: linear-gradient(135deg, rgba(100, 150, 255, 0.3), rgba(100, 200, 255, 0.2));
+    color: #fff;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: linear-gradient(135deg, rgba(100, 150, 255, 0.5), rgba(100, 200, 255, 0.4));
+    border: 1px solid rgba(100, 200, 255, 0.5);
+    box-shadow: 0 4px 15px rgba(100, 150, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+a {
+    text-decoration: none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Sentiment Analysis</h2>
+
+<div class="news">📰 {{news}}</div>
+
+<div class="emotion">😊 {{emotion}}</div>
+
+<div class="emotion">📊 Accuracy: {{accuracy}}%</div>
+
+<a href="/"><button>Back Home</button></a>
+
+</div>
+
+</body>
+
+</html>

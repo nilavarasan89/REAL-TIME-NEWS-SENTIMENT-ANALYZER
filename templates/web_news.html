@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Live Website News Sentiment</title>
+<meta http-equiv="refresh" content="45">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 50%, #0f0f1e 100%);
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+h2 {
+    color: #fff;
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 2em;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.source {
+    color: rgba(255, 255, 255, 0.7);
+    text-align: center;
+    margin-bottom: 5px;
+    font-size: 0.95em;
+}
+
+.item {
+    margin-bottom: 15px;
+    padding: 16px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+}
+
+.item:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    transform: translateX(5px);
+    box-shadow: 0 4px 15px rgba(100, 200, 255, 0.2);
+}
+
+.headline {
+    font-size: 1.05em;
+    font-weight: 600;
+    color: rgba(100, 200, 255, 0.95);
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+.emotion {
+    display: flex;
+    justify-content: space-between;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9em;
+    gap: 10px;
+}
+
+.emotion-tag {
+    background: rgba(100, 255, 150, 0.2);
+    border: 1px solid rgba(100, 255, 150, 0.4);
+    padding: 4px 10px;
+    border-radius: 15px;
+    color: rgba(100, 255, 150, 0.9);
+    font-weight: 600;
+}
+
+.source-tag {
+    background: rgba(255, 150, 100, 0.2);
+    border: 1px solid rgba(255, 150, 100, 0.4);
+    padding: 4px 10px;
+    border-radius: 15px;
+    color: rgba(255, 150, 100, 0.9);
+}
+
+.error {
+    text-align: center;
+    color: rgba(255, 100, 120, 0.9);
+    font-weight: 700;
+    margin: 30px 0;
+    font-size: 1.1em;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+button, a button {
+    flex: 1;
+    min-width: 150px;
+    padding: 12px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    font-size: 1em;
+    font-weight: 600;
+    background: linear-gradient(135deg, rgba(100, 150, 255, 0.3), rgba(100, 200, 255, 0.2));
+    color: #fff;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+button:hover, a button:hover {
+    background: linear-gradient(135deg, rgba(100, 150, 255, 0.5), rgba(100, 200, 255, 0.4));
+    border: 1px solid rgba(100, 200, 255, 0.5);
+    box-shadow: 0 4px 15px rgba(100, 150, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+a {
+    text-decoration: none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🌍 Live News Headlines</h2>
+
+<div class="source">Sources: {{ sources | join(', ') }}</div>
+<div class="source">Last updated: {{ updated_at }}</div>
+
+{% if error %}
+<div class="error">{{ error }}</div>
+{% endif %}
+
+{% for item in results %}
+<div class="item">
+    <div class="headline">{{ loop.index }}. {{ item.headline }}</div>
+    <div class="emotion">
+        <span class="emotion-tag">{{ item.emotion }} ({{ item.accuracy }}%)</span>
+        <span class="source-tag">{{ item.source }}</span>
+    </div>
+</div>
+{% endfor %}
+
+<div class="buttons">
+    <a href="/web_news"><button>🔄 Refresh Headlines</button></a>
+    <a href="/"><button>🏠 Home</button></a>
+</div>
+
+</div>
+
+</body>
+
+</html>
